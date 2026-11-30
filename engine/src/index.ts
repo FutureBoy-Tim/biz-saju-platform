@@ -29,6 +29,7 @@ export { ev, tenGodGroups } from './evidence';
 export { computeIndustryFit, gradeOf, INDUSTRY_OPTIONS, businessModelNotes } from './industry';
 export { computeCompat } from './compat';
 export { computeLuckyDays, dayGanzhi, officerOf, computeMonthThemes, yearHeadline } from './luckdays';
+export type { LuckyDay, MonthTheme } from './luckdays';
 export { computeBrandGuide, initialElementOf, initialOf, brandSearchLinks, brandHeadline } from './brand';
 export {
   buildBizReport,
