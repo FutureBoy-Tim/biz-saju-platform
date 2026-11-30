@@ -168,7 +168,7 @@ export function InputForm({
                   type="checkbox"
                   checked={form.timeUnknown}
                   onChange={(e) => update({ timeUnknown: e.target.checked })}
-                  style={{ accentColor: '#C6A667' }}
+                  style={{ accentColor: '#9A7222' }}
                 />
                 시간을 몰라요 (시주 제외 6자로 계산)
               </label>
@@ -194,7 +194,7 @@ export function InputForm({
                     type="checkbox"
                     checked={form.isLeap}
                     onChange={(e) => update({ isLeap: e.target.checked })}
-                    style={{ accentColor: '#C6A667' }}
+                    style={{ accentColor: '#9A7222' }}
                   />
                   윤달입니다
                 </label>

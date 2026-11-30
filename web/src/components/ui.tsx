@@ -3,11 +3,11 @@ import type { Element } from '@engine';
 
 /** 오행 시그니처 컬러 — 화면·차트·인쇄에서 같은 값을 쓴다. */
 export const ELEMENT_COLORS: Record<Element, string> = {
-  목: '#6FA98A',
-  화: '#D2765F',
-  토: '#C6A063',
-  금: '#B4BDC7',
-  수: '#6B93B8',
+  목: '#2E7D5B',
+  화: '#C24B36',
+  토: '#9D7424',
+  금: '#5A6673',
+  수: '#2A5E8E',
 };
 
 export const ELEMENTS: Element[] = ['목', '화', '토', '금', '수'];
