@@ -4,6 +4,7 @@ import { Landing } from './components/Landing';
 import { InputForm } from './components/InputForm';
 import { ResultView } from './components/ResultView';
 import { PrintReport } from './components/PrintReport';
+import { Backdrop } from './components/Backdrop';
 import { DEFAULT_FORM, SAMPLE_FORM, toBirthInput, type FormState } from './types';
 
 type Step = 'landing' | 'input' | 'result';
@@ -68,6 +69,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <Backdrop />
       <div className="no-print">
         <div className="shell">
           <TopBar onHome={goHome} step={step} />

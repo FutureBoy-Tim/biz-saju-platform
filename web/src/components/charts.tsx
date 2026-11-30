@@ -70,8 +70,8 @@ export function ElementRadar({
         <svg width={size} height={size} role="img" aria-label="오행 분포 오각형 차트">
           <defs>
             <radialGradient id="radar-fill" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stopColor="#E7D3A4" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#C6A667" stopOpacity="0.07" />
+              <stop offset="0%" stopColor="#B68A2E" stopOpacity="0.26" />
+              <stop offset="100%" stopColor="#B68A2E" stopOpacity="0.04" />
             </radialGradient>
           </defs>
 
@@ -81,7 +81,7 @@ export function ElementRadar({
               key={f}
               points={polyPoints(cx, cy, R * f)}
               fill="none"
-              stroke="rgba(255,255,255,0.07)"
+              stroke="rgba(154,116,38,0.18)"
               strokeWidth={1}
             />
           ))}
@@ -89,17 +89,17 @@ export function ElementRadar({
           <polygon
             points={polyPoints(cx, cy, baseR)}
             fill="none"
-            stroke="rgba(198,166,103,0.32)"
+            stroke="rgba(154,116,38,0.36)"
             strokeWidth={1}
             strokeDasharray="3 3"
           />
           {RADAR_ANGLES.map((a) => {
             const [x, y] = polar(cx, cy, R, a);
-            return <line key={a} x1={cx} y1={cy} x2={x} y2={y} stroke="rgba(255,255,255,0.055)" strokeWidth={1} />;
+            return <line key={a} x1={cx} y1={cy} x2={x} y2={y} stroke="rgba(154,116,38,0.14)" strokeWidth={1} />;
           })}
 
           {/* 데이터 */}
-          <polygon points={polyPoints(cx, cy, R, rel)} fill="url(#radar-fill)" stroke="#D9BE83" strokeWidth={1.4} />
+          <polygon points={polyPoints(cx, cy, R, rel)} fill="url(#radar-fill)" stroke="#9A7222" strokeWidth={1.4} />
           {ELEMENTS.map((e, i) => {
             const [x, y] = polar(cx, cy, Math.max(3, rel[i] * R), RADAR_ANGLES[i]);
             const isMarked = e === yongsin || e === helper;
@@ -111,12 +111,12 @@ export function ElementRadar({
                     cy={y}
                     r={7}
                     fill="none"
-                    stroke={e === yongsin ? '#E7D3A4' : 'rgba(217,190,131,0.55)'}
+                    stroke={e === yongsin ? '#7E5A16' : 'rgba(154,116,38,0.5)'}
                     strokeWidth={1.2}
                     strokeDasharray={e === yongsin ? undefined : '2 2'}
                   />
                 )}
-                <circle cx={x} cy={y} r={3.4} fill={elHex(e)} stroke="#0A0C11" strokeWidth={1.2} />
+                <circle cx={x} cy={y} r={3.4} fill={elHex(e)} stroke="#FFFDF8" strokeWidth={1.2} />
                 {excess.includes(e) && <circle cx={x} cy={y} r={9.5} fill="none" stroke={elHex(e)} strokeOpacity={0.28} />}
               </g>
             );
@@ -136,7 +136,7 @@ export function ElementRadar({
                 <text x={lx} y={ly} textAnchor={anchor} fontSize={12} fill={elHex(e)} fontWeight={600}>
                   {e}
                 </text>
-                <text x={lx} y={ly + 13} textAnchor={anchor} fontSize={10} fill="#8E95A2">
+                <text x={lx} y={ly + 13} textAnchor={anchor} fontSize={10} fill="#6E685C">
                   {percent[e]}%
                 </text>
               </g>
@@ -175,12 +175,12 @@ export function ScoreRing({
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${label} ${score}점`}>
         <defs>
           <linearGradient id={`ring-${score}-${size}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#E7D3A4" />
-            <stop offset="55%" stopColor="#C6A667" />
-            <stop offset="100%" stopColor="#8E6F35" />
+            <stop offset="0%" stopColor="#CB9E42" />
+            <stop offset="55%" stopColor="#9A7222" />
+            <stop offset="100%" stopColor="#6B4A0D" />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth={6} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(154,116,38,0.18)" strokeWidth={6} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -197,7 +197,7 @@ export function ScoreRing({
           cy={size / 2}
           r={inner - 6}
           fill="none"
-          stroke={`rgba(217,190,131,0.28)`}
+          stroke={`rgba(154,116,38,0.3)`}
           strokeWidth={1}
           strokeDasharray={`${(pct / 100) * (2 * Math.PI * (inner - 6))} ${innerC}`}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
@@ -257,12 +257,12 @@ export function MonthFlow({ data, height = 210 }: { data: MonthPoint[]; height?:
         <svg width={w} height={height} role="img" aria-label="월별 흐름 차트">
           <defs>
             <linearGradient id="mf-bar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#D9BE83" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#8E6F35" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#C79A3E" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#7E5A16" stopOpacity="0.5" />
             </linearGradient>
             <linearGradient id="mf-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#D9BE83" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#D9BE83" stopOpacity="0" />
+              <stop offset="0%" stopColor="#B68A2E" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#B68A2E" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -270,8 +270,8 @@ export function MonthFlow({ data, height = 210 }: { data: MonthPoint[]; height?:
             const v = lo + span * (1 - f);
             return (
               <g key={f}>
-                <line x1={padL} y1={padT + plotH * f} x2={w - padR} y2={padT + plotH * f} stroke="rgba(255,255,255,0.06)" />
-                <text x={padL - 8} y={padT + plotH * f + 3.5} textAnchor="end" fontSize={10} fill="#6F7684">
+                <line x1={padL} y1={padT + plotH * f} x2={w - padR} y2={padT + plotH * f} stroke="rgba(154,116,38,0.16)" />
+                <text x={padL - 8} y={padT + plotH * f + 3.5} textAnchor="end" fontSize={10} fill="#776F60">
                   {Math.round(v)}
                 </text>
               </g>
@@ -284,7 +284,7 @@ export function MonthFlow({ data, height = 210 }: { data: MonthPoint[]; height?:
             y1={y(avg)}
             x2={w - padR}
             y2={y(avg)}
-            stroke="rgba(198,166,103,0.28)"
+            stroke="rgba(154,116,38,0.32)"
             strokeDasharray="4 4"
           />
 
@@ -303,7 +303,7 @@ export function MonthFlow({ data, height = 210 }: { data: MonthPoint[]; height?:
                   y={padT - 6}
                   width={slot}
                   height={plotH + 12}
-                  fill={hover === i ? 'rgba(255,255,255,0.03)' : 'transparent'}
+                  fill={hover === i ? 'rgba(154,116,38,0.06)' : 'transparent'}
                 />
                 <rect
                   x={x - barW / 2}
@@ -311,16 +311,16 @@ export function MonthFlow({ data, height = 210 }: { data: MonthPoint[]; height?:
                   width={barW}
                   height={Math.max(2, padT + plotH - y(d.value))}
                   rx={3}
-                  fill={isBest ? 'url(#mf-bar)' : 'rgba(255,255,255,0.09)'}
-                  stroke={isBest ? 'rgba(217,190,131,0.55)' : 'rgba(255,255,255,0.06)'}
+                  fill={isBest ? 'url(#mf-bar)' : 'rgba(154,116,38,0.24)'}
+                  stroke={isBest ? 'rgba(154,116,38,0.55)' : 'rgba(154,116,38,0.2)'}
                 />
-                <text x={x} y={y(d.value) - 7} textAnchor="middle" fontSize={11} fill={isBest ? '#E7D3A4' : '#9AA1AE'}>
+                <text x={x} y={y(d.value) - 7} textAnchor="middle" fontSize={11} fill={isBest ? '#7E5A16' : '#5F594C'}>
                   {d.value}
                 </text>
-                <text x={x} y={height - padB + 15} textAnchor="middle" fontSize={11} fill="#D6D3CC">
+                <text x={x} y={height - padB + 15} textAnchor="middle" fontSize={11} fill="#3B3831">
                   {d.label}
                 </text>
-                <text x={x} y={height - padB + 29} textAnchor="middle" fontSize={10} fill="#6F7684">
+                <text x={x} y={height - padB + 29} textAnchor="middle" fontSize={10} fill="#776F60">
                   {d.pillar}·{d.tenGod}
                 </text>
               </g>
@@ -328,15 +328,15 @@ export function MonthFlow({ data, height = 210 }: { data: MonthPoint[]; height?:
           })}
 
           <path d={areaPath} fill="url(#mf-area)" />
-          <path d={linePath} fill="none" stroke="#D9BE83" strokeWidth={1.6} strokeLinejoin="round" />
+          <path d={linePath} fill="none" stroke="#9A7222" strokeWidth={1.6} strokeLinejoin="round" />
           {linePts.map(([x, yy], i) => (
             <circle
               key={i}
               cx={x}
               cy={yy}
               r={hover === i ? 4 : 2.6}
-              fill={hover === i ? '#E7D3A4' : '#0C0F15'}
-              stroke="#D9BE83"
+              fill={hover === i ? '#7E5A16' : '#FFFDF8'}
+              stroke="#9A7222"
               strokeWidth={1.4}
             />
           ))}

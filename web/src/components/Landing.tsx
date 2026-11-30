@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { ChartFacts } from '@engine';
 import { ElementBadge, ELEMENTS, elClass, elHex } from './ui';
+import { Compass } from './Backdrop';
 
 const FEATURES = [
   {
@@ -45,6 +46,7 @@ export function Landing({ sample, onStart }: { sample: ChartFacts | null; onStar
   return (
     <main>
       <section className="hero">
+        <Compass className="hero-paechil" />
         <div>
           <span className="eyebrow">Futureboy Business Saju</span>
           <h1 className="hero-title">

@@ -476,7 +476,7 @@ function PartnerForm({
           <label>출생 시간</label>
           <input type="time" value={birthTime} disabled={timeUnknown} onChange={(e) => setBirthTime(e.target.value)} />
           <label className="hint" style={{ display: 'flex', gap: 6, alignItems: 'center', cursor: 'pointer' }}>
-            <input type="checkbox" checked={timeUnknown} onChange={(e) => setTimeUnknown(e.target.checked)} style={{ accentColor: '#C6A667' }} />
+            <input type="checkbox" checked={timeUnknown} onChange={(e) => setTimeUnknown(e.target.checked)} style={{ accentColor: '#9A7222' }} />
             시간 모름
           </label>
         </div>
@@ -660,7 +660,7 @@ function LuckyPanel({
                   </small>
                 </div>
                 <div className="day-mid">
-                  <b style={{ color: '#e0a294' }}>12신 {d.officer}</b>
+                  <b style={{ color: '#A53A22' }}>12신 {d.officer}</b>
                   <div className="micro">{d.cautions[0] ?? '대표 일간과의 관계가 좋지 않습니다.'}</div>
                 </div>
                 <div className="day-score">{d.score}</div>
@@ -890,10 +890,10 @@ function isLight(hex: string): boolean {
 }
 
 function MoodPreview({ colors }: { colors: { hex: string; role: string; label: string }[] }) {
-  const bg = colors[0]?.hex ?? '#0E1116';
+  const bg = colors[0]?.hex ?? '#FBF6EA';
   const primary = colors[1]?.hex ?? '#888';
   const accent = colors[3]?.hex ?? colors[2]?.hex ?? '#aaa';
-  const ink = colors[4]?.hex ?? '#ffffff';
+  const ink = colors[4]?.hex ?? '#191815';
   return (
     <div className="mood-preview" style={{ marginTop: 14 }}>
       <div className="mood-canvas" style={{ background: bg, color: ink }}>
