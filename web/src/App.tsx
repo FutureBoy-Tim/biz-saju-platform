@@ -63,14 +63,14 @@ export default function App() {
     window.setTimeout(() => {
       window.print();
       window.setTimeout(() => setPrinting(false), 400);
-    }, 120);
+    }, 60);
   };
 
   return (
     <div className="app">
       <div className="no-print">
         <div className="shell">
-          <TopBar onHome={goHome} />
+          <TopBar onHome={goHome} step={step} />
 
           {step === 'landing' && <Landing sample={sample} onStart={start} />}
 
@@ -106,22 +106,31 @@ export default function App() {
           <Footer />
         </div>
       </div>
-      {printing && chart && (
-        <PrintReport chart={chart} form={form} partner={partner} partnerName={partnerName} />
+      {/* 인쇄용 리포트는 화면에서 숨겨 두고, 브라우저 인쇄(Ctrl+P)에서도 그대로 나오게 한다. */}
+      {chart && (
+        <div className={printing ? "print-stage on" : "print-stage"}>
+          <PrintReport chart={chart} form={form} partner={partner} partnerName={partnerName} />
+        </div>
       )}
     </div>
   );
 }
 
-function TopBar({ onHome }: { onHome: () => void }) {
+function TopBar({ onHome, step }: { onHome: () => void; step: Step }) {
+  const stepLabel = step === 'landing' ? 'Introduction' : step === 'input' ? 'Input · 1 / 2' : 'Report · 2 / 2';
   return (
     <header className="topbar">
-      <button className="brand btn-ghost btn" onClick={onHome} style={{ border: 0, padding: 0 }}>
+      <button className="brand" onClick={onHome} aria-label="처음으로">
         <span className="brand-mark">年</span>
-        <span>Futureboy Biz Saju</span>
+        <span className="brand-text">
+          <span className="brand-name">Futureboy Biz Saju</span>
+          <span className="brand-sub">미래소년 AI 마케팅 연구소</span>
+        </span>
       </button>
       <div className="topbar-actions">
-        <span className="micro">미래소년 AI 마케팅 연구소</span>
+        <span className="badge-live">
+          <i /> {stepLabel}
+        </span>
       </div>
     </header>
   );
@@ -131,8 +140,8 @@ function Footer() {
   return (
     <footer className="footer">
       <p>
-        미래소년 비즈니스 사주 · MVP 1차. 본 서비스는 전통 명리학을 현대적으로 해석한 참고 자료이며,
-        의료·법률·세무·투자 자문이 아닙니다. 사업상 최종 결정과 그 결과는 이용자에게 있습니다.
+        미래소년 비즈니스 사주 · MVP 1차. 본 서비스는 전통 명리학을 현대적으로 해석한 참고 자료이며, 의료·법률·세무·투자
+        자문이 아닙니다. 사업상 최종 결정과 그 결과는 이용자에게 있습니다.
       </p>
       <p>
         계산: manseryeok 2.0 (KASI 절기·음력, MIT) · 교차 검증: lunar-typescript 1.8 (MIT)

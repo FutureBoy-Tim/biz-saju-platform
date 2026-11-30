@@ -6,14 +6,15 @@ import {
   buildPeopleReport,
   freeDiagnosis,
   INDUSTRY_OPTIONS,
+  type BrandPayload,
   type ChartFacts,
   type ProductReport,
 } from '@engine';
+import { ELEMENT_COLORS, ELEMENTS } from './ui';
 import type { FormState } from '../types';
 
-const ink = '#14161a';
-const sub = '#4b5158';
-const line = '#d9d9d9';
+const ink = '#1b2430';
+const gold = '#8a6d2f';
 
 export function PrintReport({
   chart,
@@ -39,89 +40,178 @@ export function PrintReport({
   const industry = INDUSTRY_OPTIONS.find((i) => i.key === form.industry);
   const name = chart.input.name?.trim() || '대표';
   const pillars = [chart.pillars.year, chart.pillars.month, chart.pillars.day, chart.pillars.hour];
+  const ganji = [chart.pillars.year.ganji, chart.pillars.month.ganji, chart.pillars.day.ganji, chart.pillars.hour?.ganji]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className="print-root" style={{ color: ink, background: '#fff', padding: '0 4mm' }}>
-      <section style={{ borderBottom: `1px solid ${line}`, paddingBottom: 18, marginBottom: 18 }}>
-        <div style={{ fontSize: 10, letterSpacing: '0.18em', color: '#8a6d2f' }}>FUTUREBOY BUSINESS SAJU</div>
-        <h1 style={{ fontSize: 24, margin: '10px 0 6px', letterSpacing: '-0.02em' }}>
-          {name}의 비즈니스 사주 리포트
+    <div className="print-root">
+      {/* 표지 */}
+      <section className="print-cover">
+        <div className="print-seal">命</div>
+        <div className="print-kicker">Futureboy Business Saju · Report</div>
+        <h1 className="print-title">
+          {name}의
+          <br />
+          비즈니스 사주 리포트
         </h1>
-        <p style={{ fontSize: 11, color: sub, margin: 0 }}>
-          {industry?.label} · {chart.input.calendar === 'lunar' ? '음력' : '양력'} {chart.input.birthDate}{' '}
-          {chart.input.timeUnknown ? '(시간 모름)' : chart.input.birthTime} · {chart.options.city} · 출력{' '}
-          {new Date().toLocaleDateString('ko-KR')}
+        <p className="print-sub">
+          {industry?.label} · {chart.input.calendar === 'lunar' ? '음력' : '양력'} {chart.solarDate}{' '}
+          {chart.input.timeUnknown ? '(시간 모름)' : chart.input.birthTime} · {chart.options.city}
         </p>
+        <div className="print-cover-meta">
+          <span>사주 {ganji}</span>
+          <span>일간 {chart.dayMaster.stem}({chart.dayMaster.element}) · {chart.strength.label}</span>
+          <span>용신 후보 {chart.yongsin.element} · 희신 {chart.yongsin.helper}</span>
+          <span>출력 {new Date().toLocaleDateString('ko-KR')}</span>
+        </div>
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+        <div className="print-pillars">
           {pillars.map((p) =>
             p ? (
-              <div key={p.label} style={{ border: `1px solid ${line}`, borderRadius: 8, padding: '10px 6px', textAlign: 'center', flex: 1 }}>
-                <div style={{ fontSize: 9, color: sub }}>{p.label}</div>
-                <div style={{ fontSize: 20, fontFamily: 'monospace', lineHeight: 1.2 }}>{p.stemHanja}</div>
-                <div style={{ fontSize: 20, fontFamily: 'monospace', lineHeight: 1.2 }}>{p.branchHanja}</div>
-                <div style={{ fontSize: 9, color: sub, marginTop: 4 }}>
+              <div key={p.label} className={`print-pillar ${p.label === '일주' ? 'master' : ''}`}>
+                <div className="pp-label">
+                  {p.label}
+                  {p.label === '일주' ? ' · 본원' : ''}
+                </div>
+                <div className="pp-char" style={{ color: p.label === '일주' ? ink : undefined }}>
+                  {p.stemHanja}
+                </div>
+                <div className="pp-char">{p.branchHanja}</div>
+                <div className="pp-hangul">
+                  {p.stem} · {p.branch}
+                </div>
+                <div className="pp-meta">
+                  {p.stemElement}
+                  {p.stemYinYang} · {p.branchElement}
+                  {p.branchYinYang}
+                  <br />
                   {p.tenGod} · {p.twelveStage}
+                  <br />
+                  {p.naYin}
                 </div>
               </div>
             ) : (
-              <div key="none" style={{ border: `1px dashed ${line}`, borderRadius: 8, padding: '10px 6px', textAlign: 'center', flex: 1, color: sub, fontSize: 10 }}>
-                시주 제외
+              <div key="none" className="print-pillar" style={{ borderStyle: 'dashed' }}>
+                <div className="pp-label">시주</div>
+                <div className="pp-char" style={{ color: '#b9b9b9' }}>
+                  ?
+                </div>
+                <div className="pp-hangul">시간 모름</div>
+                <div className="pp-meta">6자 계산</div>
               </div>
             ),
           )}
         </div>
 
-        <div style={{ marginTop: 12, fontSize: 10.5, color: sub, lineHeight: 1.7 }}>
-          일간 {chart.dayMaster.stem}({chart.dayMaster.element}) · {chart.strength.label} · 용신 후보 {chart.yongsin.element} · 희신 후보{' '}
-          {chart.yongsin.helper} · 세운 {chart.seyun.pillar}({chart.seyun.stemTenGod}) · 진태양시{' '}
-          {chart.options.correctionMinutes}분 보정 · {chart.engine.library} {chart.engine.libraryVersion}
+        <div className="print-elements">
+          {ELEMENTS.map((e) => (
+            <div className="print-el" key={e} style={{ borderTopColor: ELEMENT_COLORS[e] }}>
+              <b>
+                {e} {chart.elements.percent[e]}%
+              </b>
+              {chart.yongsin.element === e ? '용신 후보' : chart.yongsin.helper === e ? '희신 후보' : ' '}
+              {chart.elements.excess.includes(e) ? ' · 과다' : ''}
+              {chart.elements.deficient.includes(e) ? ' · 부족' : ''}
+            </div>
+          ))}
+        </div>
+
+        <div className="print-guide-note">
+          <div>
+            <b>근거 표기</b>
+            <span>모든 문장 아래에 그 문장이 인용한 계산값(기둥·십신·대운·오행)을 적었습니다.</span>
+          </div>
+          <div>
+            <b>점수의 의미</b>
+            <span>적합도·궁합 점수는 적성 판정이 아니라, 어디에 힘을 실을지 정하는 참고값입니다.</span>
+          </div>
+          <div>
+            <b>결정</b>
+            <span>최종 판단과 그 결과는 대표에게 있습니다. 이 리포트는 판단에 필요한 근거를 정리한 자료입니다.</span>
+          </div>
+        </div>
+
+        <div className="print-cover-foot">{reports[0]?.disclaimer}</div>
+
+        <div className="print-summary">
+          {freeDiagnosis(chart).map((l, i) => (
+            <div key={i} style={{ marginBottom: '2mm' }}>
+              <p style={{ margin: 0 }}>
+                {i + 1}. {l.text}
+              </p>
+              <div className="print-ev">
+                <b>근거</b>
+                {l.evidence.join(' / ')}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section style={{ marginBottom: 16 }}>
-        <h2 style={{ fontSize: 15, margin: '0 0 8px' }}>무료 3줄 진단</h2>
-        {freeDiagnosis(chart).map((l, i) => (
-          <div key={i} style={{ marginBottom: 8 }}>
-            <p style={{ fontSize: 11.5, lineHeight: 1.7, margin: 0 }}>
-              {i + 1}. {l.text}
-            </p>
-            <div style={{ fontSize: 9, color: '#5b6470', marginTop: 2 }}>근거: {l.evidence.join(' / ')}</div>
-          </div>
-        ))}
-      </section>
+      {reports.map((r, ri) => (
+        <section className="print-page" key={r.code}>
+          <div className="print-section">
+            <h2>
+              <span className="pn">{String(ri + 2).padStart(2, '0')}</span>
+              {r.title}
+              {r.grade ? ` — ${r.grade}` : ''}
+            </h2>
+            <p className="lead-line">{r.subtitle}</p>
 
-      {reports.map((r) => (
-        <section className="print-page" key={r.code} style={{ marginBottom: 18 }}>
-          <h2 style={{ fontSize: 16, margin: '0 0 4px', paddingBottom: 6, borderBottom: `2px solid ${ink}` }}>
-            {r.title}
-            {r.grade ? ` — ${r.grade}` : ''}
-          </h2>
-          <p style={{ fontSize: 10, color: sub, margin: '6px 0 10px' }}>{r.subtitle}</p>
-          {r.sections.map((sec) => (
-            <div key={sec.id} style={{ marginBottom: 10 }}>
-              <h3 style={{ fontSize: 11.5, margin: '8px 0 4px', color: '#2b3038' }}>{sec.title}</h3>
-              {sec.sentences.map((s, i) => (
-                <div key={i} style={{ marginBottom: 6 }}>
-                  <p style={{ fontSize: 11, lineHeight: 1.65, margin: 0, color: ink }}>{s.text}</p>
-                  <div style={{ fontSize: 8.5, color: '#5b6470', marginTop: 1 }}>근거: {s.evidence.join(' / ')}</div>
-                </div>
-              ))}
-              {sec.note && <p style={{ fontSize: 8.5, color: sub, margin: '2px 0 0' }}>{sec.note}</p>}
-            </div>
-          ))}
+            {r.code === 'brand' && <PrintPalettes guide={(r.payload as BrandPayload).guide} />}
+
+            {r.sections.map((sec, si) => (
+              <div className="print-sec" key={sec.id}>
+                <h3>
+                  {si + 1}. {sec.title}
+                </h3>
+                {sec.sentences.map((s, i) => (
+                  <div key={i}>
+                    <p>{s.text}</p>
+                    <div className="print-ev">
+                      <b>근거</b>
+                      {s.evidence.join(' / ')}
+                    </div>
+                  </div>
+                ))}
+                {sec.note && <p className="print-note">{sec.note}</p>}
+              </div>
+            ))}
+          </div>
         </section>
       ))}
 
-      <section style={{ borderTop: `1px solid ${line}`, paddingTop: 10, fontSize: 9, color: sub, lineHeight: 1.6 }}>
+      <section className="print-footer">
         <p style={{ margin: 0 }}>{reports[0]?.disclaimer}</p>
-        <p style={{ margin: '6px 0 0' }}>
+        <p style={{ margin: '2mm 0 0' }}>
           계산: {chart.engine.library} {chart.engine.libraryVersion} · 절기 {chart.engine.solarTermSource} · 음력{' '}
           {chart.engine.lunarSource} · 엔진 {chart.version}. 교차 검증: lunar-typescript 1.8 (1950~2030년 매월 15일 정오
           972개 지점 일치).
         </p>
-        <p style={{ margin: '6px 0 0' }}>미래소년 AI 마케팅 연구소 · biz-saju-platform MVP</p>
+        <p style={{ margin: '2mm 0 0', color: gold }}>미래소년 AI 마케팅 연구소 · biz-saju-platform MVP</p>
       </section>
+    </div>
+  );
+}
+
+function PrintPalettes({ guide }: { guide: BrandPayload['guide'] }) {
+  return (
+    <div className="print-palettes">
+      {guide.palettes.map((p) => (
+        <div className="print-palette" key={p.name}>
+          <div className="pp-name">{p.name}</div>
+          <div className="pp-swatches">
+            {p.colors.map((c) => (
+              <div className="pp-swatch" key={c.role}>
+                <span className="pp-color" style={{ background: c.hex }} />
+                <span className="pp-role">{c.role}</span>
+                <span className="pp-hex">{c.hex}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
